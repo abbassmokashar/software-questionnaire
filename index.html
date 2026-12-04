@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUS Campus stakeholder questionnaire</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{font-family:Arial,Helvetica,sans-serif;color:#21312e;background:#f4f5f1}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}header{background:#143f37;color:#fff;padding:28px max(20px,calc((100vw - 1100px)/2)) 30px}header h1{font-size:clamp(1.8rem,3vw,2.7rem);margin:0 0 8px}header p{max-width:720px;line-height:1.5;margin:0;color:#d8e8e2}.shell{max-width:1100px;margin:auto;padding:24px 20px 70px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px}.sidebar{position:sticky;top:20px;align-self:start;background:#fff;border:1px solid #dde3dc;border-radius:14px;padding:18px}.sidebar h2{font-size:1rem;margin:0 0 14px}.sidebar a{display:block;color:#244d43;text-decoration:none;padding:9px 8px;border-radius:7px;font-size:.9rem}.sidebar a:hover,.sidebar a:focus{background:#e9f1ec}.progress{height:8px;border-radius:9px;background:#e3e8e1;overflow:hidden;margin-bottom:8px}.progress span{display:block;height:100%;width:0;background:#3b8b67}.progress-text{font-size:.85rem;color:#52645d;margin:0 0 14px}.main{min-width:0}.intro,.section,.actions{background:#fff;border:1px solid #dde3dc;border-radius:14px;padding:24px;margin-bottom:20px}.intro p{margin:0 0 16px;line-height:1.5}.identity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label,.details-label{display:block;font-weight:600;font-size:.87rem;margin-bottom:6px}.field input,textarea{width:100%;border:1px solid #b7c6bd;border-radius:7px;padding:10px;background:#fff;color:#21312e}textarea{resize:vertical;min-height:68px}.section h2{margin:0 0 20px;color:#143f37;font-size:1.35rem}.question{border:0;border-top:1px solid #e5eae5;padding:20px 0 16px;margin:0}.question:first-child{border-top:0;padding-top:0}.question legend{font-weight:700;line-height:1.4;padding-top:18px}.question:first-child legend{padding-top:0}.qnum{display:inline-block;color:#547467;font-size:.82rem;min-width:33px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 14px}.choice{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid #dbe4dc;border-radius:8px;line-height:1.35;cursor:pointer}.choice:has(input:checked){background:#eaf4ed;border-color:#5a9b73}.choice input{margin:2px 0 0;accent-color:#25724e}.details-label{color:#4e6158}.actions h2{margin-top:0}.buttons{display:flex;flex-wrap:wrap;gap:10px}.button{border:0;border-radius:8px;background:#176347;color:#fff;padding:11px 16px;font-weight:700}.button.secondary{background:#e8eee9;color:#194b38}.button.danger{background:#fff1ed;color:#8b3324}.status{font-size:.87rem;color:#52645d;margin-top:12px}.small{font-size:.86rem;color:#52645d;line-height:1.4}.summary{margin-top:16px}.summary textarea{min-height:100px}@media(max-width:800px){.shell{display:block}.sidebar{position:static;margin-bottom:20px}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.choices{grid-template-columns:1fr}}@media(max-width:520px){.identity,.sidebar nav{grid-template-columns:1fr}.intro,.section,.actions{padding:18px}}@media print{body{background:#fff}header{background:#fff;color:#000;padding:0 0 12px}header p{color:#333}.shell{display:block;padding:0}.sidebar,.buttons,.status,.small{display:none}.intro,.section,.actions{border:0;padding:0;margin:0 0 14px}.section{break-before:page}.question{break-inside:avoid}.choice{border:0;padding:2px}.choice input{appearance:auto}textarea,input[type=text]{border:0;border-bottom:1px solid #999;border-radius:0}.choices{gap:2px}.actions{break-before:page}}
+</style>
+<style>
+:root{font-family:'Inter',Arial,sans-serif;color:#22295f;background:#f6f6f9}
+header{background:#22295f;color:#fff}
+header h1,.section h2,.actions h2{font-family:'Playfair Display',Georgia,serif}
+header p{color:#fff}
+.sidebar,.intro,.section,.actions{border-color:#d9dbe8}
+.sidebar a,.section h2,.details-label{color:#22295f}
+.sidebar a:hover,.sidebar a:focus{background:#f2e7eb}
+.progress{background:#e6e7ee}
+.progress span{background:#be1f3d}
+.progress-text,.status,.small{color:#4d527c}
+.field input,textarea{border-color:#a8acc9;color:#22295f}
+.field input:focus,textarea:focus,.sidebar a:focus-visible,.button:focus-visible{outline:2px solid #be1f3d;outline-offset:2px}
+.question{border-top-color:#e6e7ee}
+.qnum{color:#be1f3d}
+.choice{border-color:#d9dbe8}
+.choice:has(input:checked){background:#f8e9ed;border-color:#be1f3d}
+.choice input{accent-color:#be1f3d}
+.button{background:#be1f3d;color:#fff}
+.button.secondary{background:#22295f;color:#fff}
+.button.danger{background:#f8e9ed;color:#972039}
+@media print{header{color:#22295f}.button{display:none}}
+.section,.actions{display:none}
+.section.active-step,.actions.active-step{display:block}
+.intro.hidden-step{display:none}
+.sidebar a.active-link{background:#f8e9ed;color:#be1f3d;font-weight:700}
+.step-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:#4d527c;font-size:.88rem;font-weight:600}
+.step-controls{display:flex;justify-content:space-between;gap:12px;padding-top:22px;border-top:1px solid #e6e7ee}
+.step-controls .button{min-width:110px}
+.step-controls .button:disabled{opacity:.45;cursor:default}
+@media print{.section,.actions,.intro{display:block!important}.step-heading,.step-controls{display:none!important}}
+</style>
+</head>
+<body>
+<header><h1>AUS Campus stakeholder questionnaire</h1><p>Decisions for the planned 1 January 2027 OpenSIS cutover. Select every applicable answer and add the owner, details, or date where needed.</p></header>
+<div class="shell">
+<aside class="sidebar"><h2>Sections</h2><div class="progress"><span id="progressBar"></span></div><p class="progress-text" id="progressText">0 of 64 answered</p><nav><a href="#section-1">1. Launch and ownership</a><a href="#section-2">2. OpenSIS cutover and records</a><a href="#section-3">3. Accounts and permissions</a><a href="#section-4">4. Student and academic workflows</a><a href="#section-5">5. Documents, requests and email</a><a href="#section-6">6. Google Classroom and other integrations</a><a href="#section-7">7. Hosting, network and access</a><a href="#section-8">8. Security, privacy and continuity</a><a href="#section-9">9. Acceptance and sign-off</a></nav></aside>
+<main class="main"><div class="intro"><p>Answer what you can. Leave uncertain decisions blank or explain them in the details field. Your entries are saved in this browser. Download the answers before moving to another computer or sharing with the project team.</p><div class="identity"><div class="field"><label for="respondent">Respondent and role</label><input id="respondent" type="text" autocomplete="name"></div><div class="field"><label for="date">Date</label><input id="date" type="date"></div><div class="field"><label for="owner">Decision owner or approver</label><input id="owner" type="text"></div><div class="field"><label for="followup">Follow-up date</label><input id="followup" type="date"></div></div></div>
+<section class="section" id="section-1">
+      <h2>1. Launch and ownership</h2>
+      <div class="question-list"><fieldset class="question" data-number="1">
+          <legend><span class="qnum">01</span>What does &#x27;usable on 1 January 2027&#x27; require?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q1" value="All daily workflows live"><span>All daily workflows live</span></label><label class="choice"><input type="checkbox" name="q1" value="Core student records, attendance, grades and requests live"><span>Core student records, attendance, grades and requests live</span></label><label class="choice"><input type="checkbox" name="q1" value="Phased launch with agreed temporary procedures"><span>Phased launch with agreed temporary procedures</span></label></div>
+          <label class="details-label" for="details1">Details, decision owner, and date</label>
+          <textarea id="details1" name="details1" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="2">
+          <legend><span class="qnum">02</span>Who makes the final launch decision?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q2" value="Executive director"><span>Executive director</span></label><label class="choice"><input type="checkbox" name="q2" value="Student Affairs lead"><span>Student Affairs lead</span></label><label class="choice"><input type="checkbox" name="q2" value="Joint executive, Student Affairs and IT approval"><span>Joint executive, Student Affairs and IT approval</span></label></div>
+          <label class="details-label" for="details2">Details, decision owner, and date</label>
+          <textarea id="details2" name="details2" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="3">
+          <legend><span class="qnum">03</span>Who owns each policy and signs off its implementation?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q3" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q3" value="Academic leadership"><span>Academic leadership</span></label><label class="choice"><input type="checkbox" name="q3" value="Registrar"><span>Registrar</span></label><label class="choice"><input type="checkbox" name="q3" value="Different owner by workflow"><span>Different owner by workflow</span></label></div>
+          <label class="details-label" for="details3">Details, decision owner, and date</label>
+          <textarea id="details3" name="details3" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="4">
+          <legend><span class="qnum">04</span>Which institutions are in the first release?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q4" value="AUS only"><span>AUS only</span></label><label class="choice"><input type="checkbox" name="q4" value="AUS plus named institutions"><span>AUS plus named institutions</span></label></div>
+          <label class="details-label" for="details4">Details, decision owner, and date</label>
+          <textarea id="details4" name="details4" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="5">
+          <legend><span class="qnum">05</span>Who can approve a later institution being added?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q5" value="Executive director"><span>Executive director</span></label><label class="choice"><input type="checkbox" name="q5" value="Superadmin plus institutional lead"><span>Superadmin plus institutional lead</span></label><label class="choice"><input type="checkbox" name="q5" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details5">Details, decision owner, and date</label>
+          <textarea id="details5" name="details5" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-2">
+      <h2>2. OpenSIS cutover and records</h2>
+      <div class="question-list"><fieldset class="question" data-number="6">
+          <legend><span class="qnum">06</span>How will existing records enter AUS Campus?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q6" value="Import from OpenSIS"><span>Import from OpenSIS</span></label><label class="choice"><input type="checkbox" name="q6" value="Manual entry"><span>Manual entry</span></label><label class="choice"><input type="checkbox" name="q6" value="Mix of import and manual verification"><span>Mix of import and manual verification</span></label><label class="choice"><input type="checkbox" name="q6" value="Decision pending sample export"><span>Decision pending sample export</span></label></div>
+          <label class="details-label" for="details6">Details, decision owner, and date</label>
+          <textarea id="details6" name="details6" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="7">
+          <legend><span class="qnum">07</span>Which records must be present on launch day?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q7" value="Active students only"><span>Active students only</span></label><label class="choice"><input type="checkbox" name="q7" value="Active plus graduated/withdrawn students"><span>Active plus graduated/withdrawn students</span></label><label class="choice"><input type="checkbox" name="q7" value="Complete historical archive"><span>Complete historical archive</span></label><label class="choice"><input type="checkbox" name="q7" value="Specify by record type"><span>Specify by record type</span></label></div>
+          <label class="details-label" for="details7">Details, decision owner, and date</label>
+          <textarea id="details7" name="details7" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="8">
+          <legend><span class="qnum">08</span>Which record types must transfer?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q8" value="Identity/contact"><span>Identity/contact</span></label><label class="choice"><input type="checkbox" name="q8" value="Programmes/curricula"><span>Programmes/curricula</span></label><label class="choice"><input type="checkbox" name="q8" value="Enrolments"><span>Enrolments</span></label><label class="choice"><input type="checkbox" name="q8" value="Attendance"><span>Attendance</span></label><label class="choice"><input type="checkbox" name="q8" value="Grades/transcripts"><span>Grades/transcripts</span></label><label class="choice"><input type="checkbox" name="q8" value="Fees/clearance"><span>Fees/clearance</span></label><label class="choice"><input type="checkbox" name="q8" value="Documents"><span>Documents</span></label><label class="choice"><input type="checkbox" name="q8" value="Cases/notes"><span>Cases/notes</span></label><label class="choice"><input type="checkbox" name="q8" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details8">Details, decision owner, and date</label>
+          <textarea id="details8" name="details8" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="9">
+          <legend><span class="qnum">09</span>Approximately how many active and historical student records exist?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q9" value="Known counts attached"><span>Known counts attached</span></label><label class="choice"><input type="checkbox" name="q9" value="Estimate attached"><span>Estimate attached</span></label><label class="choice"><input type="checkbox" name="q9" value="Unknown, assign owner to obtain counts"><span>Unknown, assign owner to obtain counts</span></label></div>
+          <label class="details-label" for="details9">Details, decision owner, and date</label>
+          <textarea id="details9" name="details9" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="10">
+          <legend><span class="qnum">10</span>Who can provide a sanitised OpenSIS sample export and field definitions?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q10" value="OpenSIS administrator"><span>OpenSIS administrator</span></label><label class="choice"><input type="checkbox" name="q10" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q10" value="Vendor"><span>Vendor</span></label><label class="choice"><input type="checkbox" name="q10" value="Unknown"><span>Unknown</span></label></div>
+          <label class="details-label" for="details10">Details, decision owner, and date</label>
+          <textarea id="details10" name="details10" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="11">
+          <legend><span class="qnum">11</span>When will staff stop entering data in OpenSIS?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q11" value="Before 1 January"><span>Before 1 January</span></label><label class="choice"><input type="checkbox" name="q11" value="On 1 January"><span>On 1 January</span></label><label class="choice"><input type="checkbox" name="q11" value="After a parallel verification period"><span>After a parallel verification period</span></label></div>
+          <label class="details-label" for="details11">Details, decision owner, and date</label>
+          <textarea id="details11" name="details11" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="12">
+          <legend><span class="qnum">12</span>How will records be checked before cutover?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q12" value="Record counts only"><span>Record counts only</span></label><label class="choice"><input type="checkbox" name="q12" value="Counts plus sample checks"><span>Counts plus sample checks</span></label><label class="choice"><input type="checkbox" name="q12" value="Full reconciliation of enrolments, grades and transcript totals"><span>Full reconciliation of enrolments, grades and transcript totals</span></label></div>
+          <label class="details-label" for="details12">Details, decision owner, and date</label>
+          <textarea id="details12" name="details12" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="13">
+          <legend><span class="qnum">13</span>Who resolves mismatches and approves the final migration?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q13" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q13" value="Registrar"><span>Registrar</span></label><label class="choice"><input type="checkbox" name="q13" value="Academic leadership"><span>Academic leadership</span></label><label class="choice"><input type="checkbox" name="q13" value="Joint sign-off"><span>Joint sign-off</span></label></div>
+          <label class="details-label" for="details13">Details, decision owner, and date</label>
+          <textarea id="details13" name="details13" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="14">
+          <legend><span class="qnum">14</span>How long must OpenSIS remain accessible as a read-only archive?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q14" value="Less than 1 year"><span>Less than 1 year</span></label><label class="choice"><input type="checkbox" name="q14" value="1–5 years"><span>1–5 years</span></label><label class="choice"><input type="checkbox" name="q14" value="Per institutional retention policy"><span>Per institutional retention policy</span></label><label class="choice"><input type="checkbox" name="q14" value="Undecided"><span>Undecided</span></label></div>
+          <label class="details-label" for="details14">Details, decision owner, and date</label>
+          <textarea id="details14" name="details14" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-3">
+      <h2>3. Accounts and permissions</h2>
+      <div class="question-list"><fieldset class="question" data-number="15">
+          <legend><span class="qnum">15</span>Which users need accounts at launch?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q15" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q15" value="Tutors"><span>Tutors</span></label><label class="choice"><input type="checkbox" name="q15" value="Students"><span>Students</span></label><label class="choice"><input type="checkbox" name="q15" value="Academic leadership"><span>Academic leadership</span></label><label class="choice"><input type="checkbox" name="q15" value="Finance"><span>Finance</span></label><label class="choice"><input type="checkbox" name="q15" value="Admissions"><span>Admissions</span></label><label class="choice"><input type="checkbox" name="q15" value="Quality assurance"><span>Quality assurance</span></label><label class="choice"><input type="checkbox" name="q15" value="Superadmin"><span>Superadmin</span></label><label class="choice"><input type="checkbox" name="q15" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details15">Details, decision owner, and date</label>
+          <textarea id="details15" name="details15" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="16">
+          <legend><span class="qnum">16</span>How should users sign in?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q16" value="Institutional Google account"><span>Institutional Google account</span></label><label class="choice"><input type="checkbox" name="q16" value="Separate AUS Campus account"><span>Separate AUS Campus account</span></label><label class="choice"><input type="checkbox" name="q16" value="Both, depending on role"><span>Both, depending on role</span></label></div>
+          <label class="details-label" for="details16">Details, decision owner, and date</label>
+          <textarea id="details16" name="details16" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="17">
+          <legend><span class="qnum">17</span>Which roles require multi-factor authentication?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q17" value="All users"><span>All users</span></label><label class="choice"><input type="checkbox" name="q17" value="Staff and tutors"><span>Staff and tutors</span></label><label class="choice"><input type="checkbox" name="q17" value="Superadmin only"><span>Superadmin only</span></label><label class="choice"><input type="checkbox" name="q17" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details17">Details, decision owner, and date</label>
+          <textarea id="details17" name="details17" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="18">
+          <legend><span class="qnum">18</span>Who creates, changes and disables accounts?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q18" value="IT superadmin"><span>IT superadmin</span></label><label class="choice"><input type="checkbox" name="q18" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q18" value="Automated from institutional directory"><span>Automated from institutional directory</span></label><label class="choice"><input type="checkbox" name="q18" value="Split by role"><span>Split by role</span></label></div>
+          <label class="details-label" for="details18">Details, decision owner, and date</label>
+          <textarea id="details18" name="details18" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="19">
+          <legend><span class="qnum">19</span>May one person hold roles at more than one institution?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q19" value="Yes, with explicit membership per institution"><span>Yes, with explicit membership per institution</span></label><label class="choice"><input type="checkbox" name="q19" value="No"><span>No</span></label><label class="choice"><input type="checkbox" name="q19" value="Decide later"><span>Decide later</span></label></div>
+          <label class="details-label" for="details19">Details, decision owner, and date</label>
+          <textarea id="details19" name="details19" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="20">
+          <legend><span class="qnum">20</span>Who may view audit logs?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q20" value="Superadmin only, as proposed"><span>Superadmin only, as proposed</span></label><label class="choice"><input type="checkbox" name="q20" value="Superadmin plus independent reviewer"><span>Superadmin plus independent reviewer</span></label><label class="choice"><input type="checkbox" name="q20" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details20">Details, decision owner, and date</label>
+          <textarea id="details20" name="details20" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="21">
+          <legend><span class="qnum">21</span>Which actions need a second approver?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q21" value="Grade publication"><span>Grade publication</span></label><label class="choice"><input type="checkbox" name="q21" value="Grade changes"><span>Grade changes</span></label><label class="choice"><input type="checkbox" name="q21" value="Document release"><span>Document release</span></label><label class="choice"><input type="checkbox" name="q21" value="Student lifecycle change"><span>Student lifecycle change</span></label><label class="choice"><input type="checkbox" name="q21" value="Backup restore"><span>Backup restore</span></label><label class="choice"><input type="checkbox" name="q21" value="None"><span>None</span></label><label class="choice"><input type="checkbox" name="q21" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details21">Details, decision owner, and date</label>
+          <textarea id="details21" name="details21" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-4">
+      <h2>4. Student and academic workflows</h2>
+      <div class="question-list"><fieldset class="question" data-number="22">
+          <legend><span class="qnum">22</span>Who may create or correct student identity and programme records?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q22" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q22" value="Registrar"><span>Registrar</span></label><label class="choice"><input type="checkbox" name="q22" value="Admissions with approval"><span>Admissions with approval</span></label><label class="choice"><input type="checkbox" name="q22" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details22">Details, decision owner, and date</label>
+          <textarea id="details22" name="details22" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="23">
+          <legend><span class="qnum">23</span>What student lifecycle statuses and transitions are official?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q23" value="Current written policy attached"><span>Current written policy attached</span></label><label class="choice"><input type="checkbox" name="q23" value="Policy owner to provide"><span>Policy owner to provide</span></label><label class="choice"><input type="checkbox" name="q23" value="Needs definition"><span>Needs definition</span></label></div>
+          <label class="details-label" for="details23">Details, decision owner, and date</label>
+          <textarea id="details23" name="details23" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="24">
+          <legend><span class="qnum">24</span>Who enrols students in modules and approves overrides?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q24" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q24" value="Registrar"><span>Registrar</span></label><label class="choice"><input type="checkbox" name="q24" value="Academic leadership"><span>Academic leadership</span></label><label class="choice"><input type="checkbox" name="q24" value="Split by case"><span>Split by case</span></label></div>
+          <label class="details-label" for="details24">Details, decision owner, and date</label>
+          <textarea id="details24" name="details24" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="25">
+          <legend><span class="qnum">25</span>Who records attendance and when can an entry be corrected?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q25" value="Assigned tutor only"><span>Assigned tutor only</span></label><label class="choice"><input type="checkbox" name="q25" value="Tutor plus Student Affairs"><span>Tutor plus Student Affairs</span></label><label class="choice"><input type="checkbox" name="q25" value="Other"><span>Other</span></label><label class="choice"><input type="checkbox" name="q25" value="Correction window or approval needed"><span>Correction window or approval needed</span></label></div>
+          <label class="details-label" for="details25">Details, decision owner, and date</label>
+          <textarea id="details25" name="details25" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="26">
+          <legend><span class="qnum">26</span>How are missing attendance entries treated?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q26" value="Unrecorded until entered"><span>Unrecorded until entered</span></label><label class="choice"><input type="checkbox" name="q26" value="Escalate after a set time"><span>Escalate after a set time</span></label><label class="choice"><input type="checkbox" name="q26" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details26">Details, decision owner, and date</label>
+          <textarea id="details26" name="details26" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="27">
+          <legend><span class="qnum">27</span>What are the official absence thresholds and warning steps?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q27" value="Written policy attached"><span>Written policy attached</span></label><label class="choice"><input type="checkbox" name="q27" value="Student Affairs to provide"><span>Student Affairs to provide</span></label><label class="choice"><input type="checkbox" name="q27" value="Different by programme"><span>Different by programme</span></label></div>
+          <label class="details-label" for="details27">Details, decision owner, and date</label>
+          <textarea id="details27" name="details27" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="28">
+          <legend><span class="qnum">28</span>Who enters draft grades, approves final grades and publishes them?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q28" value="Tutor enters and academic lead approves"><span>Tutor enters and academic lead approves</span></label><label class="choice"><input type="checkbox" name="q28" value="Tutor enters and Student Affairs approves"><span>Tutor enters and Student Affairs approves</span></label><label class="choice"><input type="checkbox" name="q28" value="Other sequence"><span>Other sequence</span></label></div>
+          <label class="details-label" for="details28">Details, decision owner, and date</label>
+          <textarea id="details28" name="details28" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="29">
+          <legend><span class="qnum">29</span>How are grading scales, weights, repeats and resits defined?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q29" value="One institution-wide policy"><span>One institution-wide policy</span></label><label class="choice"><input type="checkbox" name="q29" value="Different by programme/course"><span>Different by programme/course</span></label><label class="choice"><input type="checkbox" name="q29" value="Written policy to follow"><span>Written policy to follow</span></label></div>
+          <label class="details-label" for="details29">Details, decision owner, and date</label>
+          <textarea id="details29" name="details29" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="30">
+          <legend><span class="qnum">30</span>How are grade corrections handled after publication?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q30" value="Formal request plus approval and history"><span>Formal request plus approval and history</span></label><label class="choice"><input type="checkbox" name="q30" value="Superadmin correction with audit"><span>Superadmin correction with audit</span></label><label class="choice"><input type="checkbox" name="q30" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details30">Details, decision owner, and date</label>
+          <textarea id="details30" name="details30" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="31">
+          <legend><span class="qnum">31</span>Which student self-service actions are required at launch?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q31" value="View results"><span>View results</span></label><label class="choice"><input type="checkbox" name="q31" value="View attendance"><span>View attendance</span></label><label class="choice"><input type="checkbox" name="q31" value="Request documents"><span>Request documents</span></label><label class="choice"><input type="checkbox" name="q31" value="Upload files"><span>Upload files</span></label><label class="choice"><input type="checkbox" name="q31" value="Update contact details"><span>Update contact details</span></label><label class="choice"><input type="checkbox" name="q31" value="Register for modules"><span>Register for modules</span></label><label class="choice"><input type="checkbox" name="q31" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details31">Details, decision owner, and date</label>
+          <textarea id="details31" name="details31" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="32">
+          <legend><span class="qnum">32</span>Which reports and exports must staff use on day one?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q32" value="Student list"><span>Student list</span></label><label class="choice"><input type="checkbox" name="q32" value="Attendance"><span>Attendance</span></label><label class="choice"><input type="checkbox" name="q32" value="Grade sheets"><span>Grade sheets</span></label><label class="choice"><input type="checkbox" name="q32" value="Progress/transcripts"><span>Progress/transcripts</span></label><label class="choice"><input type="checkbox" name="q32" value="Document queue"><span>Document queue</span></label><label class="choice"><input type="checkbox" name="q32" value="Custom reports"><span>Custom reports</span></label><label class="choice"><input type="checkbox" name="q32" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details32">Details, decision owner, and date</label>
+          <textarea id="details32" name="details32" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-5">
+      <h2>5. Documents, requests and email</h2>
+      <div class="question-list"><fieldset class="question" data-number="33">
+          <legend><span class="qnum">33</span>Which document types may students request?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q33" value="Attestation"><span>Attestation</span></label><label class="choice"><input type="checkbox" name="q33" value="Transcript"><span>Transcript</span></label><label class="choice"><input type="checkbox" name="q33" value="Enrolment confirmation"><span>Enrolment confirmation</span></label><label class="choice"><input type="checkbox" name="q33" value="Other types listed separately"><span>Other types listed separately</span></label></div>
+          <label class="details-label" for="details33">Details, decision owner, and date</label>
+          <textarea id="details33" name="details33" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="34">
+          <legend><span class="qnum">34</span>Where should students submit requests?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q34" value="AUS Campus portal only"><span>AUS Campus portal only</span></label><label class="choice"><input type="checkbox" name="q34" value="HubSpot form then AUS Campus"><span>HubSpot form then AUS Campus</span></label><label class="choice"><input type="checkbox" name="q34" value="Both"><span>Both</span></label></div>
+          <label class="details-label" for="details34">Details, decision owner, and date</label>
+          <textarea id="details34" name="details34" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="35">
+          <legend><span class="qnum">35</span>What information or files may a request collect?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q35" value="Basic identity and request type"><span>Basic identity and request type</span></label><label class="choice"><input type="checkbox" name="q35" value="Supporting files"><span>Supporting files</span></label><label class="choice"><input type="checkbox" name="q35" value="Sensitive case details"><span>Sensitive case details</span></label><label class="choice"><input type="checkbox" name="q35" value="Specify per request type"><span>Specify per request type</span></label></div>
+          <label class="details-label" for="details35">Details, decision owner, and date</label>
+          <textarea id="details35" name="details35" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="36">
+          <legend><span class="qnum">36</span>Who verifies eligibility and approves each document type?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q36" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q36" value="Registrar"><span>Registrar</span></label><label class="choice"><input type="checkbox" name="q36" value="Academic leadership"><span>Academic leadership</span></label><label class="choice"><input type="checkbox" name="q36" value="Different approver by type"><span>Different approver by type</span></label></div>
+          <label class="details-label" for="details36">Details, decision owner, and date</label>
+          <textarea id="details36" name="details36" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="37">
+          <legend><span class="qnum">37</span>What must happen before a document is released?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q37" value="Staff preview"><span>Staff preview</span></label><label class="choice"><input type="checkbox" name="q37" value="One approval"><span>One approval</span></label><label class="choice"><input type="checkbox" name="q37" value="Two approvals"><span>Two approvals</span></label><label class="choice"><input type="checkbox" name="q37" value="Signature/stamp"><span>Signature/stamp</span></label><label class="choice"><input type="checkbox" name="q37" value="Payment/clearance check"><span>Payment/clearance check</span></label></div>
+          <label class="details-label" for="details37">Details, decision owner, and date</label>
+          <textarea id="details37" name="details37" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="38">
+          <legend><span class="qnum">38</span>How should the student receive an approved document?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q38" value="Protected portal download"><span>Protected portal download</span></label><label class="choice"><input type="checkbox" name="q38" value="Email with expiring link"><span>Email with expiring link</span></label><label class="choice"><input type="checkbox" name="q38" value="Email attachment"><span>Email attachment</span></label><label class="choice"><input type="checkbox" name="q38" value="In-person collection"><span>In-person collection</span></label></div>
+          <label class="details-label" for="details38">Details, decision owner, and date</label>
+          <textarea id="details38" name="details38" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="39">
+          <legend><span class="qnum">39</span>What records must be kept for each request?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q39" value="Submission"><span>Submission</span></label><label class="choice"><input type="checkbox" name="q39" value="Approval/rejection reason"><span>Approval/rejection reason</span></label><label class="choice"><input type="checkbox" name="q39" value="Template version"><span>Template version</span></label><label class="choice"><input type="checkbox" name="q39" value="Generated copy"><span>Generated copy</span></label><label class="choice"><input type="checkbox" name="q39" value="Delivery status"><span>Delivery status</span></label><label class="choice"><input type="checkbox" name="q39" value="Download history"><span>Download history</span></label></div>
+          <label class="details-label" for="details39">Details, decision owner, and date</label>
+          <textarea id="details39" name="details39" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="40">
+          <legend><span class="qnum">40</span>How long should requests, uploaded files and issued documents be retained?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q40" value="Existing retention schedule attached"><span>Existing retention schedule attached</span></label><label class="choice"><input type="checkbox" name="q40" value="Different period by type"><span>Different period by type</span></label><label class="choice"><input type="checkbox" name="q40" value="Policy decision needed"><span>Policy decision needed</span></label></div>
+          <label class="details-label" for="details40">Details, decision owner, and date</label>
+          <textarea id="details40" name="details40" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-6">
+      <h2>6. Google Classroom and other integrations</h2>
+      <div class="question-list"><fieldset class="question" data-number="41">
+          <legend><span class="qnum">41</span>What should sync with Google Classroom?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q41" value="Course list"><span>Course list</span></label><label class="choice"><input type="checkbox" name="q41" value="Tutor/student rosters"><span>Tutor/student rosters</span></label><label class="choice"><input type="checkbox" name="q41" value="Assignments"><span>Assignments</span></label><label class="choice"><input type="checkbox" name="q41" value="Assignment marks"><span>Assignment marks</span></label><label class="choice"><input type="checkbox" name="q41" value="Course files"><span>Course files</span></label><label class="choice"><input type="checkbox" name="q41" value="Nothing at launch"><span>Nothing at launch</span></label></div>
+          <label class="details-label" for="details41">Details, decision owner, and date</label>
+          <textarea id="details41" name="details41" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="42">
+          <legend><span class="qnum">42</span>Which system is authoritative for official grades and attendance?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q42" value="AUS Campus"><span>AUS Campus</span></label><label class="choice"><input type="checkbox" name="q42" value="Google Classroom"><span>Google Classroom</span></label><label class="choice"><input type="checkbox" name="q42" value="Different source for each field"><span>Different source for each field</span></label></div>
+          <label class="details-label" for="details42">Details, decision owner, and date</label>
+          <textarea id="details42" name="details42" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="43">
+          <legend><span class="qnum">43</span>How often must Classroom data sync?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q43" value="Near real time"><span>Near real time</span></label><label class="choice"><input type="checkbox" name="q43" value="Hourly"><span>Hourly</span></label><label class="choice"><input type="checkbox" name="q43" value="Daily"><span>Daily</span></label><label class="choice"><input type="checkbox" name="q43" value="Manual approval/import"><span>Manual approval/import</span></label></div>
+          <label class="details-label" for="details43">Details, decision owner, and date</label>
+          <textarea id="details43" name="details43" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="44">
+          <legend><span class="qnum">44</span>Which HubSpot data may enter AUS Campus?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q44" value="Request type and contact details only"><span>Request type and contact details only</span></label><label class="choice"><input type="checkbox" name="q44" value="Request form fields"><span>Request form fields</span></label><label class="choice"><input type="checkbox" name="q44" value="Supporting files"><span>Supporting files</span></label><label class="choice"><input type="checkbox" name="q44" value="No HubSpot integration"><span>No HubSpot integration</span></label></div>
+          <label class="details-label" for="details44">Details, decision owner, and date</label>
+          <textarea id="details44" name="details44" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="45">
+          <legend><span class="qnum">45</span>Which data may be sent back to HubSpot?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q45" value="Request status only"><span>Request status only</span></label><label class="choice"><input type="checkbox" name="q45" value="Basic confirmation"><span>Basic confirmation</span></label><label class="choice"><input type="checkbox" name="q45" value="No student record data"><span>No student record data</span></label><label class="choice"><input type="checkbox" name="q45" value="None"><span>None</span></label></div>
+          <label class="details-label" for="details45">Details, decision owner, and date</label>
+          <textarea id="details45" name="details45" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="46">
+          <legend><span class="qnum">46</span>Are finance, admissions, email or calendar integrations required at launch?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q46" value="None"><span>None</span></label><label class="choice"><input type="checkbox" name="q46" value="List each system and required data flow"><span>List each system and required data flow</span></label></div>
+          <label class="details-label" for="details46">Details, decision owner, and date</label>
+          <textarea id="details46" name="details46" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-7">
+      <h2>7. Hosting, network and access</h2>
+      <div class="question-list"><fieldset class="question" data-number="47">
+          <legend><span class="qnum">47</span>Where should the authoritative live system run?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q47" value="Campus server"><span>Campus server</span></label><label class="choice"><input type="checkbox" name="q47" value="Existing off-campus server"><span>Existing off-campus server</span></label><label class="choice"><input type="checkbox" name="q47" value="Managed hosting"><span>Managed hosting</span></label><label class="choice"><input type="checkbox" name="q47" value="Decision after infrastructure review"><span>Decision after infrastructure review</span></label></div>
+          <label class="details-label" for="details47">Details, decision owner, and date</label>
+          <textarea id="details47" name="details47" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="48">
+          <legend><span class="qnum">48</span>What must work when campus internet is unavailable?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q48" value="Campus staff access only"><span>Campus staff access only</span></label><label class="choice"><input type="checkbox" name="q48" value="Campus staff plus local tutor access"><span>Campus staff plus local tutor access</span></label><label class="choice"><input type="checkbox" name="q48" value="Full campus access"><span>Full campus access</span></label><label class="choice"><input type="checkbox" name="q48" value="Offline entry with later sync"><span>Offline entry with later sync</span></label></div>
+          <label class="details-label" for="details48">Details, decision owner, and date</label>
+          <textarea id="details48" name="details48" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="49">
+          <legend><span class="qnum">49</span>What equipment and support are available on campus?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q49" value="Dedicated server"><span>Dedicated server</span></label><label class="choice"><input type="checkbox" name="q49" value="Always-on computer"><span>Always-on computer</span></label><label class="choice"><input type="checkbox" name="q49" value="UPS"><span>UPS</span></label><label class="choice"><input type="checkbox" name="q49" value="Local network"><span>Local network</span></label><label class="choice"><input type="checkbox" name="q49" value="Backup internet"><span>Backup internet</span></label><label class="choice"><input type="checkbox" name="q49" value="None confirmed"><span>None confirmed</span></label></div>
+          <label class="details-label" for="details49">Details, decision owner, and date</label>
+          <textarea id="details49" name="details49" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="50">
+          <legend><span class="qnum">50</span>Which users need access from outside campus?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q50" value="Students"><span>Students</span></label><label class="choice"><input type="checkbox" name="q50" value="Tutors"><span>Tutors</span></label><label class="choice"><input type="checkbox" name="q50" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q50" value="Superadmin"><span>Superadmin</span></label><label class="choice"><input type="checkbox" name="q50" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details50">Details, decision owner, and date</label>
+          <textarea id="details50" name="details50" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="51">
+          <legend><span class="qnum">51</span>Which aus.swiss subdomain may be used, and who controls DNS and certificates?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q51" value="Existing subdomain assigned"><span>Existing subdomain assigned</span></label><label class="choice"><input type="checkbox" name="q51" value="New subdomain needed"><span>New subdomain needed</span></label><label class="choice"><input type="checkbox" name="q51" value="Ownership unknown"><span>Ownership unknown</span></label></div>
+          <label class="details-label" for="details51">Details, decision owner, and date</label>
+          <textarea id="details51" name="details51" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="52">
+          <legend><span class="qnum">52</span>Who will monitor the service and respond outside office hours?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q52" value="IT owner"><span>IT owner</span></label><label class="choice"><input type="checkbox" name="q52" value="Managed provider"><span>Managed provider</span></label><label class="choice"><input type="checkbox" name="q52" value="No after-hours coverage"><span>No after-hours coverage</span></label><label class="choice"><input type="checkbox" name="q52" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details52">Details, decision owner, and date</label>
+          <textarea id="details52" name="details52" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-8">
+      <h2>8. Security, privacy and continuity</h2>
+      <div class="question-list"><fieldset class="question" data-number="53">
+          <legend><span class="qnum">53</span>Which data categories need extra restrictions?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q53" value="Identity documents"><span>Identity documents</span></label><label class="choice"><input type="checkbox" name="q53" value="Immigration"><span>Immigration</span></label><label class="choice"><input type="checkbox" name="q53" value="Financial"><span>Financial</span></label><label class="choice"><input type="checkbox" name="q53" value="Case notes"><span>Case notes</span></label><label class="choice"><input type="checkbox" name="q53" value="Health/disability"><span>Health/disability</span></label><label class="choice"><input type="checkbox" name="q53" value="Grades"><span>Grades</span></label><label class="choice"><input type="checkbox" name="q53" value="All listed"><span>All listed</span></label></div>
+          <label class="details-label" for="details53">Details, decision owner, and date</label>
+          <textarea id="details53" name="details53" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="54">
+          <legend><span class="qnum">54</span>Who may download or export bulk student data?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q54" value="Superadmin only"><span>Superadmin only</span></label><label class="choice"><input type="checkbox" name="q54" value="Named Student Affairs roles"><span>Named Student Affairs roles</span></label><label class="choice"><input type="checkbox" name="q54" value="Registrar"><span>Registrar</span></label><label class="choice"><input type="checkbox" name="q54" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details54">Details, decision owner, and date</label>
+          <textarea id="details54" name="details54" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="55">
+          <legend><span class="qnum">55</span>What is the maximum acceptable data loss after an incident?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q55" value="None beyond last committed action"><span>None beyond last committed action</span></label><label class="choice"><input type="checkbox" name="q55" value="Up to 1 hour"><span>Up to 1 hour</span></label><label class="choice"><input type="checkbox" name="q55" value="Up to 1 day"><span>Up to 1 day</span></label><label class="choice"><input type="checkbox" name="q55" value="Decision needed"><span>Decision needed</span></label></div>
+          <label class="details-label" for="details55">Details, decision owner, and date</label>
+          <textarea id="details55" name="details55" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="56">
+          <legend><span class="qnum">56</span>How quickly must service be restored?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q56" value="Within 4 hours"><span>Within 4 hours</span></label><label class="choice"><input type="checkbox" name="q56" value="Same day"><span>Same day</span></label><label class="choice"><input type="checkbox" name="q56" value="Within 1–2 days"><span>Within 1–2 days</span></label><label class="choice"><input type="checkbox" name="q56" value="Decision needed"><span>Decision needed</span></label></div>
+          <label class="details-label" for="details56">Details, decision owner, and date</label>
+          <textarea id="details56" name="details56" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="57">
+          <legend><span class="qnum">57</span>Where should encrypted backups be stored?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q57" value="On campus plus separate location"><span>On campus plus separate location</span></label><label class="choice"><input type="checkbox" name="q57" value="Approved cloud storage"><span>Approved cloud storage</span></label><label class="choice"><input type="checkbox" name="q57" value="Existing backup service"><span>Existing backup service</span></label><label class="choice"><input type="checkbox" name="q57" value="Decision needed"><span>Decision needed</span></label></div>
+          <label class="details-label" for="details57">Details, decision owner, and date</label>
+          <textarea id="details57" name="details57" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="58">
+          <legend><span class="qnum">58</span>Who may start and approve a restore?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q58" value="Superadmin only, as proposed"><span>Superadmin only, as proposed</span></label><label class="choice"><input type="checkbox" name="q58" value="Superadmin with second-person approval"><span>Superadmin with second-person approval</span></label><label class="choice"><input type="checkbox" name="q58" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details58">Details, decision owner, and date</label>
+          <textarea id="details58" name="details58" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="59">
+          <legend><span class="qnum">59</span>How often should a full restore be tested?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q59" value="Monthly"><span>Monthly</span></label><label class="choice"><input type="checkbox" name="q59" value="Quarterly"><span>Quarterly</span></label><label class="choice"><input type="checkbox" name="q59" value="Twice yearly"><span>Twice yearly</span></label><label class="choice"><input type="checkbox" name="q59" value="Other"><span>Other</span></label></div>
+          <label class="details-label" for="details59">Details, decision owner, and date</label>
+          <textarea id="details59" name="details59" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="60">
+          <legend><span class="qnum">60</span>What are the retention and deletion rules for records and backups?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q60" value="Approved policy attached"><span>Approved policy attached</span></label><label class="choice"><input type="checkbox" name="q60" value="Legal/privacy review needed"><span>Legal/privacy review needed</span></label><label class="choice"><input type="checkbox" name="q60" value="Different by record type"><span>Different by record type</span></label></div>
+          <label class="details-label" for="details60">Details, decision owner, and date</label>
+          <textarea id="details60" name="details60" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="61">
+          <legend><span class="qnum">61</span>Who must approve the security and privacy review before real data is loaded?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q61" value="Executive director"><span>Executive director</span></label><label class="choice"><input type="checkbox" name="q61" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q61" value="Privacy/legal lead"><span>Privacy/legal lead</span></label><label class="choice"><input type="checkbox" name="q61" value="External security reviewer"><span>External security reviewer</span></label><label class="choice"><input type="checkbox" name="q61" value="Joint sign-off"><span>Joint sign-off</span></label></div>
+          <label class="details-label" for="details61">Details, decision owner, and date</label>
+          <textarea id="details61" name="details61" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<section class="section" id="section-9">
+      <h2>9. Acceptance and sign-off</h2>
+      <div class="question-list"><fieldset class="question" data-number="62">
+          <legend><span class="qnum">62</span>Who will test each role with realistic, fictional scenarios?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q62" value="Student Affairs"><span>Student Affairs</span></label><label class="choice"><input type="checkbox" name="q62" value="Tutors"><span>Tutors</span></label><label class="choice"><input type="checkbox" name="q62" value="Students"><span>Students</span></label><label class="choice"><input type="checkbox" name="q62" value="Academic leadership"><span>Academic leadership</span></label><label class="choice"><input type="checkbox" name="q62" value="IT"><span>IT</span></label><label class="choice"><input type="checkbox" name="q62" value="Named testers attached"><span>Named testers attached</span></label></div>
+          <label class="details-label" for="details62">Details, decision owner, and date</label>
+          <textarea id="details62" name="details62" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="63">
+          <legend><span class="qnum">63</span>What must pass before OpenSIS is retired?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q63" value="Data reconciliation"><span>Data reconciliation</span></label><label class="choice"><input type="checkbox" name="q63" value="Role access checks"><span>Role access checks</span></label><label class="choice"><input type="checkbox" name="q63" value="Document approval flow"><span>Document approval flow</span></label><label class="choice"><input type="checkbox" name="q63" value="Backup restore"><span>Backup restore</span></label><label class="choice"><input type="checkbox" name="q63" value="Classroom sync"><span>Classroom sync</span></label><label class="choice"><input type="checkbox" name="q63" value="Training"><span>Training</span></label><label class="choice"><input type="checkbox" name="q63" value="All applicable"><span>All applicable</span></label></div>
+          <label class="details-label" for="details63">Details, decision owner, and date</label>
+          <textarea id="details63" name="details63" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset><fieldset class="question" data-number="64">
+          <legend><span class="qnum">64</span>Who will approve the final cutover and contingency plan?</legend>
+          <div class="choices"><label class="choice"><input type="checkbox" name="q64" value="Executive director"><span>Executive director</span></label><label class="choice"><input type="checkbox" name="q64" value="Student Affairs lead"><span>Student Affairs lead</span></label><label class="choice"><input type="checkbox" name="q64" value="IT"><span>IT</span></label><label class="choice"><input type="checkbox" name="q64" value="Joint sign-off"><span>Joint sign-off</span></label></div>
+          <label class="details-label" for="details64">Details, decision owner, and date</label>
+          <textarea id="details64" name="details64" rows="2" placeholder="Add specifics or explain an unknown answer"></textarea>
+        </fieldset></div>
+    </section>
+<div class="actions" id="finish"><h2>Decisions and handoff</h2><div class="summary"><label class="details-label" for="confirmed">Confirmed decisions</label><textarea id="confirmed" rows="4"></textarea></div><div class="summary"><label class="details-label" for="openItems">Open questions, owners, and dates</label><textarea id="openItems" rows="4"></textarea></div><div class="summary"><label class="details-label" for="attachments">Policies or documents attached separately</label><textarea id="attachments" rows="3"></textarea></div><div class="summary"><label class="details-label" for="approval">Approval and comments</label><textarea id="approval" rows="3"></textarea></div><div class="buttons"><button class="button" id="download" type="button">Download answers</button><button class="button secondary" id="print" type="button">Print or save PDF</button><button class="button secondary" id="import" type="button">Import saved answers</button><button class="button danger" id="clear" type="button">Clear this browser's answers</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="status" id="status" role="status"></p><p class="small">The downloaded JSON file can be imported to continue editing on another computer. Keep it in an approved location because stakeholders may include internal decisions in their answers.</p></div></main></div>
+<script>
+const storageKey='aus-campus-stakeholder-questionnaire-v1';
+const fields=['respondent','date','owner','followup','confirmed','openItems','attachments','approval'];
+const questions=[...document.querySelectorAll('.question')];
+const status=document.getElementById('status');
+function collect(){const data={version:1,updated:new Date().toISOString(),fields:{},answers:{}};for(const id of fields)data.fields[id]=document.getElementById(id).value;for(const q of questions){const n=q.dataset.number;data.answers[n]={choices:[...q.querySelectorAll('input:checked')].map(x=>x.value),details:q.querySelector('textarea').value}}return data}
+function apply(data){if(!data||data.version!==1||typeof data.fields!=='object'||typeof data.answers!=='object')throw Error('This is not a questionnaire answer file.');for(const id of fields)document.getElementById(id).value=data.fields[id]||'';for(const q of questions){const a=data.answers[q.dataset.number]||{};for(const box of q.querySelectorAll('input'))box.checked=(a.choices||[]).includes(box.value);q.querySelector('textarea').value=a.details||''}updateProgress()}
+function updateProgress(){const answered=questions.filter(q=>q.querySelector('input:checked')||q.querySelector('textarea').value.trim()).length;document.getElementById('progressText').textContent=`${answered} of ${questions.length} answered`;document.getElementById('progressBar').style.width=`${answered/questions.length*100}%`}
+function save(){updateProgress();try{localStorage.setItem(storageKey,JSON.stringify(collect()));status.textContent='Saved in this browser.'}catch{status.textContent='Browser saving is unavailable. Download your answers to keep them.'}}
+document.addEventListener('input',save);document.addEventListener('change',save);
+document.getElementById('download').onclick=()=>{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AUS-Campus-stakeholder-answers.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent='Answers downloaded.'};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('import').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{apply(JSON.parse(await file.text()));save();status.textContent='Saved answers imported.'}catch(error){status.textContent=error.message}event.target.value=''};
+document.getElementById('clear').onclick=()=>{if(!confirm('Clear all answers saved in this browser? Download them first if you need a copy.'))return;try{localStorage.removeItem(storageKey)}catch{}document.querySelectorAll('input[type=text],input[type=date],textarea').forEach(x=>x.value='');document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);updateProgress();status.textContent='Answers cleared.'};
+try{const saved=localStorage.getItem(storageKey);if(saved)apply(JSON.parse(saved));else updateProgress()}catch{updateProgress();status.textContent='Browser saving is unavailable. Download your answers to keep them.'}
+</script>
+<script>
+const wizardSteps=[...document.querySelectorAll('.section'),document.querySelector('.actions')];
+const intro=document.querySelector('.intro');
+const nav=document.querySelector('.sidebar nav');
+nav.insertAdjacentHTML('beforeend','<a href="#finish">10. Decisions and handoff</a>');
+const navLinks=[...nav.querySelectorAll('a')];
+let currentStep=0;
+function showStep(index,scroll=true){
+  currentStep=Math.max(0,Math.min(index,wizardSteps.length-1));
+  wizardSteps.forEach((step,i)=>step.classList.toggle('active-step',i===currentStep));
+  intro.classList.toggle('hidden-step',currentStep!==0);
+  navLinks.forEach((link,i)=>{link.classList.toggle('active-link',i===currentStep);if(i===currentStep)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current')});
+  document.querySelectorAll('.step-count').forEach(x=>x.textContent=`Step ${currentStep+1} of ${wizardSteps.length}`);
+  try{localStorage.setItem(storageKey+'-step',String(currentStep))}catch{}
+  if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+wizardSteps.forEach((step,index)=>{
+  const count=document.createElement('div');count.className='step-heading';count.innerHTML='<span class="step-count"></span><span>Answers save as you go</span>';
+  step.prepend(count);
+  const controls=document.createElement('div');controls.className='step-controls';
+  const back=document.createElement('button');back.type='button';back.className='button secondary';back.textContent='Back';back.disabled=index===0;back.onclick=()=>showStep(index-1);
+  const next=document.createElement('button');next.type='button';next.className='button';next.textContent=index===wizardSteps.length-1?'Return to start':'Next step';next.onclick=()=>showStep(index===wizardSteps.length-1?0:index+1);
+  controls.append(back,next);step.append(controls);
+});
+navLinks.forEach((link,index)=>link.addEventListener('click',event=>{event.preventDefault();showStep(index)}));
+let rememberedStep=0;try{rememberedStep=Number(localStorage.getItem(storageKey+'-step'))||0}catch{}
+showStep(rememberedStep,false);
+</script>
+</body></html>
